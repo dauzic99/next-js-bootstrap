@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f6;
+  --foreground: #3c3c3c;
+  
+  --primary: #58cc02;
+  --primary-hover: #61df02;
+  --primary-shadow: #3b8701;
+
+  --secondary: #1cb0f6;
+  --secondary-hover: #24bffd;
+  --secondary-shadow: #1482b6;
+
+  --accent: #ff9600;
+  --accent-hover: #ffaa24;
+  --accent-shadow: #bd6f00;
+
+  --error: #ff4b4b;
+  --error-shadow: #ea2b2b;
+
+  --card-bg: #ffffff;
+  --border-color: #e5e5e5;
+  --border-active: #58cc02;
+}
+
+@theme {
+  --color-brand-primary: var(--primary);
+  --color-brand-primary-hover: var(--primary-hover);
+  --color-brand-primary-shadow: var(--primary-shadow);
+
+  --color-brand-secondary: var(--secondary);
+  --color-brand-secondary-hover: var(--secondary-hover);
+  --color-brand-secondary-shadow: var(--secondary-shadow);
+
+  --color-brand-accent: var(--accent);
+  --color-brand-accent-hover: var(--accent-hover);
+  --color-brand-accent-shadow: var(--accent-shadow);
+
+  --color-brand-error: var(--error);
+  --color-brand-error-shadow: var(--error-shadow);
+
+  --color-brand-bg: var(--background);
+  --color-brand-fg: var(--foreground);
+  --color-brand-card: var(--card-bg);
+  --color-brand-border: var(--border-color);
+  --color-brand-active: var(--border-active);
+
+  --font-display: var(--font-fredoka), sans-serif;
+  --font-body: var(--font-nunito), sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-nunito), sans-serif;
+}
+
+/* Chunky Duolingo Style Utilities */
+.chunky-shadow-primary {
+  box-shadow: 0 4px 0 var(--primary-shadow);
+}
+
+.chunky-shadow-secondary {
+  box-shadow: 0 4px 0 var(--secondary-shadow);
+}
+
+.chunky-shadow-accent {
+  box-shadow: 0 4px 0 var(--accent-shadow);
+}
+
+.chunky-shadow-error {
+  box-shadow: 0 4px 0 var(--error-shadow);
+}
+
+.chunky-card {
+  border: 2px solid var(--border-color);
+  border-bottom-width: 6px;
+  border-radius: 1.25rem;
+  background-color: var(--card-bg);
+  transition: all 0.1s ease;
+}
+
+.chunky-button {
+  border-bottom-width: 4px;
+  transition: all 0.1s ease;
+}
+
+.chunky-button:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+@keyframes card-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-entrance {
+  animation: card-entrance 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
